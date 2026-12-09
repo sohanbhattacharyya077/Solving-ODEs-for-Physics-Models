@@ -4,7 +4,7 @@ from matplotlib.animation import FuncAnimation as anim
 
 w=np.pi
 t=np.linspace(0,5000,5000)/1000
-fig, ax=plt.subplots(1,2,figsize=(10,3))
+fig, ax=plt.subplots(1,2,figsize=(10,4))
 
 x0,v0=2,0 #Initial state
 dt=0.001
@@ -18,10 +18,17 @@ x=np.array(x)
 v=np.array(v)
 
 ax[0].plot(t,x)
-ax[1].plot(x,v, color="red")
+ax[1].plot(x,v, color="red") #Phase space
+
+ax[0].set_title("SHM x vs t")
+ax[0].set_xlabel("Time (s)")
+ax[0].set_ylabel("Displacement (m)")
+ax[1].set_title("SHM Phase Space")
+ax[1].set_xlabel("Displacement (m)")
+ax[1].set_ylabel("Velocity (m/s)")
 
 p,=ax[1].plot([],[],"go")
-def f(n):
+def f(n): #update function
     p.set_data([x[n],x[n]],[0,v[n]])
     return p,
 a=anim(fig, f, frames=len(t), interval=10)
