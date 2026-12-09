@@ -1,0 +1,31 @@
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation as anim
+
+w=np.pi
+t=np.linspace(0,5000,5000)/1000
+fig, ax=plt.subplots(1,2,figsize=(10,3))
+
+x0,v0=2,0 #Initial state
+dt=0.001
+x,v=[x0],[v0] #, a0=-(w**2)*x0, x=x0, v=v0
+for s in range(len(t)-1):
+    a=-(w**2)*x[s]
+    v.append(v[s]+a*dt) 
+    x.append(x[s]+v[s]*dt)
+
+x=np.array(x)
+v=np.array(v)
+
+ax[0].plot(t,x)
+ax[1].plot(x,v, color="red")
+
+p,=ax[1].plot([],[],"go")
+def f(n):
+    p.set_data([x[n],x[n]],[0,v[n]])
+    return p,
+a=anim(fig, f, frames=len(t), interval=10)
+
+ax[0].grid()
+ax[1].grid()
+plt.show()
