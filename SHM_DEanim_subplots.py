@@ -32,8 +32,10 @@ p,=ax[1].plot([],[],"go")
 def f(n): 
     p.set_data([x[n],x[n]],[0,v[n]])
     return p,
-a=anim(fig, f, frames=len(t), interval=10)
+a=anim(fig, f, frames=range(0, len(t), 20), interval=10) # for a shorter viideo, skipping every 20 frames
 
 ax[0].grid()
 ax[1].grid()
+
+a.save("results/SHM_animation.mp4", writer="ffmpeg", fps=30, dpi=100)
 plt.show()

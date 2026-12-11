@@ -39,7 +39,7 @@ p,=plt.plot([],[],"ro")
 def u(n):
     p.set_data([x[n]],[y[n]])
     return(p,)
-a=anim(fig, u, frames=range(0, len(t), 10), interval=2)  # skipping every 10 frames as mp4 file becomes too long
+a=anim(fig, u, frames=range(0, len(t), 30), interval=2)  # skipping every 30 frames as mp4 file becomes too long
 plt.grid()
 
 #a.save("results/lorentz_force.mp4", writer="ffmpeg", fps=30)
