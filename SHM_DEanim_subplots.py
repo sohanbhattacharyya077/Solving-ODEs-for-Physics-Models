@@ -37,5 +37,5 @@ a=anim(fig, f, frames=range(0, len(t), 20), interval=10) # for a shorter viideo,
 ax[0].grid()
 ax[1].grid()
 
-a.save("results/SHM_animation.mp4", writer="ffmpeg", fps=30, dpi=100)
+a.save("results/SHM_animation.gif", writer="pillow", fps=30, dpi=100)
 plt.show()

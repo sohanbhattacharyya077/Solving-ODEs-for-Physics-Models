@@ -42,6 +42,6 @@ def u(n):
 a=anim(fig, u, frames=range(0, len(t), 30), interval=2)  # skipping every 30 frames as mp4 file becomes too long
 plt.grid()
 
-#a.save("results/lorentz_force.mp4", writer="ffmpeg", fps=30)
+a.save("results/lorentz_force.gif", writer="pillow", fps=30)
 plt.show()
 
